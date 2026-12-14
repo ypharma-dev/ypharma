@@ -102,6 +102,7 @@ jobs:
       # One --tests per class: passing a comma list as a single argument matches nothing (that is
       # what every multi-class frame run on the other workflow was doing).
       - name: Render the classes
+        id: render
         run: |
           set -uo pipefail
           classes="AuthFlowTest VerificationFourStateShotTest VerificationScreenShotTest SevenScreensScreenShotTest ScreensScreenShotTest RemindersDesignShotTest ToolsHubShotTest ToolsHubFourThemeShotTest"
@@ -139,8 +140,25 @@ jobs:
           ls -l /tmp/rendered | head -60
           echo "frames collected: $(find /tmp/rendered -name '*.png' | wc -l)"
 
-      - name: Publish the frames to a branch
+      - name: Count the frames
+        id: frames
         if: always()
+        run: |
+          set -uo pipefail
+          n=$(find /tmp/rendered -name '*.png' 2>/dev/null | wc -l | tr -d ' ')
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" -ge 20 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          echo "frames produced: $n"
+          # A compile failure produces render.log and nothing else. Publishing that would force-push an
+          # empty frames directory over the last good set, which is what happened on 14 Dec 2026 (run
+          # 49344480432): every frame on ci/rendered-frames became a 404 while the log looked normal.
+          # The branch is reviewed against, so a red run must leave it exactly as it was.
+          if [ "$n" -lt 20 ]; then
+            echo "::warning::only $n frames produced; ci/rendered-frames is left untouched so the last good set survives"
+          fi
+
+      - name: Publish the frames to a branch
+        if: always() && steps.render.outcome == 'success' && steps.frames.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
