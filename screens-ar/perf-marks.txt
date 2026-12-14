@@ -1,0 +1,13 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-14 03:11:04.303  3483  3483 I YpPerf  : app-root-composed t=2468
+12-14 03:11:06.727  3483  3483 I YpPerf  : splash-brand-done t=4893
+12-14 03:11:06.727  3483  3483 I YpPerf  : splash-ready t=4893
+12-14 03:11:06.727  3483  3483 I YpPerf  : launch app-root-composed=2468 splash-brand-done=4893 splash-ready=4893
+12-14 03:11:55.545  3483  3483 I YpPerf  : detail-first-content t=53711
+12-14 03:14:57.874  6839  6839 I YpPerf  : app-root-composed t=1012
+12-14 03:15:00.279  6839  6839 I YpPerf  : splash-brand-done t=3416
+12-14 03:15:00.884  6839  6839 I YpPerf  : splash-held-600ms t=4022
+12-14 03:15:00.884  6839  6839 I YpPerf  : launch app-root-composed=1012 splash-brand-done=3416 splash-held-600ms=4022
+12-14 03:15:32.597  6839  6839 I YpPerf  : detail-first-content t=35735
