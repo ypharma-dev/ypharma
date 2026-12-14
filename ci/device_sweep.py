@@ -186,6 +186,23 @@ def type_query(text):
     time.sleep(6)
 
 
+def type_into(needles, text):
+    """Type into a screen's own search field, found by the text its empty state shows.
+
+    The home field has a resource-id; the two tool screens name their field only through the
+    placeholder, which is in the screen's own language, so the caller passes both. A raw space has to
+    be percent-encoded: `input text` stops at it and types nothing after.
+    """
+    xy = find(ui(), needles)
+    if not xy:
+        return False
+    adb("shell", "input", "tap", str(xy[0]), str(xy[1]))
+    time.sleep(1.5)
+    adb("shell", "input", "text", text.replace(" ", "%s"))
+    time.sleep(6)
+    return True
+
+
 def restart():
     adb("shell", "am", "force-stop", PKG)
     time.sleep(2)
@@ -293,6 +310,33 @@ def capture_states():
         shot("state-font200-settings")
     adb("shell", "settings", "put", "system", "font_scale", "1.0")
     restart()
+
+    # The two name rows the walk never reached. The alternatives list and the interactions search
+    # both draw a catalogue name straight out of the index, and the interactions row had no line
+    # limit at all until 8ab0ebcf, so a long name wrapped until the card gave up. Both screens rest
+    # on an empty state until there is a query, which is why the earlier passes never photographed a
+    # row: typing is the only way in. "panadol" is the query whose rows carry the longest trade names
+    # in the index; "Melanoxidil" is the one whose name still carries the extractor's "(print: ..."
+    # note, which is the text cleanTradeName exists to strip.
+    for label, tool_tag, field, query in [
+        ("state-alt-long-name", 'resource-id="yp-tool-alternatives"',
+         ['Search by drug name', 'ابحث باسم الدواء'], "panadol"),
+        ("state-alt-print-junk", 'resource-id="yp-tool-alternatives"',
+         ['Search by drug name', 'ابحث باسم الدواء'], "Melanoxidil"),
+        ("state-interactions-long-name", 'resource-id="yp-tool-interact"',
+         ['Medicine name', 'اسم الدواء'], "panadol"),
+    ]:
+        restart()
+        if not tap([tool_tag], label, tries=6):
+            shot("missing-" + label)
+            continue
+        time.sleep(5)
+        if not type_into(field, query):
+            WARN.append("states: no search field on screen for %s" % label)
+            shot("missing-" + label)
+            continue
+        shot(label)
+        check_alive(label)
 
 
 def main():
