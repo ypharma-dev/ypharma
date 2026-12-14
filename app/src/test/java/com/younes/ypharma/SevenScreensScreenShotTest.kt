@@ -324,6 +324,7 @@ class SevenScreensScreenShotTest {
             }
         }
         rule.settleForShot()
+        rule.waitForRenderedContent("seven-$name")
         rule.onRoot().captureRoboImage("seven-$name.png")
     }
 

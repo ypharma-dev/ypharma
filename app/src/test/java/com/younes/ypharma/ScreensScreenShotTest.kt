@@ -58,16 +58,17 @@ import org.robolectric.annotation.GraphicsMode
 class ScreensScreenShotTest {
     @get:Rule val rule = createComposeRule()
 
+    // No try/catch: a screen that throws used to print SCREENFAIL and leave the previous PNG in
+    // place, so the picture on the branch looked like a reviewed screen while the test that made it
+    // had failed. A screen that fails now fails its test, and a screen that never loads fails too
+    // (see waitForRenderedContent) instead of publishing a progress dot under a screen's name.
     private fun shot(name: String, content: @Composable () -> Unit) {
-        try {
-            rule.setContent {
-                CompositionLocalProvider(YpTestStatusBarInset provides 0.dp) { content() }
-            }
-            rule.settleForShot()
-            rule.onRoot().captureRoboImage("vr-screen-$name.png")
-        } catch (t: Throwable) {
-            println("SCREENFAIL $name ${t::class.java.simpleName}: ${t.message}")
+        rule.setContent {
+            CompositionLocalProvider(YpTestStatusBarInset provides 0.dp) { content() }
         }
+        rule.settleForShot()
+        rule.waitForRenderedContent("vr-screen-$name")
+        rule.onRoot().captureRoboImage("vr-screen-$name.png")
     }
 
     @Test fun alternativesAr() = shot("alternatives-rtl") { AlternativesScreen(arabic = true) }
