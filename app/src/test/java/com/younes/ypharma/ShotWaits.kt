@@ -1,5 +1,6 @@
 package com.younes.ypharma
 
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -48,13 +49,24 @@ fun ComposeContentTestRule.waitForRenderedContent(
             val centre = (node.boundsInRoot.top + node.boundsInRoot.bottom) / 2f
             hasText && centre > screen.top + headerBandPx && centre < screen.bottom - bottomBandPx
         }
-        if (bodyText >= 1) return
+        // A screen can have body text and still be loading: the DM inbox has its search field and
+        // filter chips on screen while the list is still empty, so the text test above passes and the
+        // capture shows a spinner. The spinner is what is actually wrong, and Compose exposes it as an
+        // indeterminate progress range, so require that nothing on screen carries one. Determinate
+        // bars, such as the usage bar in Settings, are not loading and are left alone.
+        val busy = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo))
+            .fetchSemanticsNodes()
+            .any { node ->
+                node.config.getOrNull(SemanticsProperties.ProgressBarRangeInfo) ==
+                    ProgressBarRangeInfo.Indeterminate
+            }
+        if (bodyText >= 1 && !busy) return
         lastBodyText = bodyText
         Thread.sleep(50)
     }
     throw AssertionError(
         "$name never rendered body content within ${timeoutMs}ms " +
-            "(text nodes in the body band: $lastBodyText, wanted 1). " +
+            "(text nodes in the body band: $lastBodyText, wanted 1, and no indeterminate progress bar). " +
             "Refusing to save a capture that would be a header and a loading indicator rather than a screen.",
     )
 }
