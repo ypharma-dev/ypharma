@@ -711,7 +711,7 @@ private fun SettingsTierCard(arabic: Boolean, tokens: DdTokens, accent: Color) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (arabic) "تصنيف المستخدم وحد الاستخدام" else "User Tier & Usage Limit",
+                text = if (arabic) "مستوى المستخدم وحد الاستخدام" else "User Tier & Usage Limit",
                 style = ddSt(12f, FontWeight.ExtraBold, tokens.textPrimary),
                 modifier = Modifier.weight(1f)
             )
