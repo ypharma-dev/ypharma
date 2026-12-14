@@ -84,7 +84,7 @@ private fun toolCards(arabic: Boolean, dosesToday: Int?, savedCount: Int?, newAl
         "alternatives", YpIcons.SwapArrows,
         "البدائل", "Alternatives",
         "نفس المادة الفعالة من شركات أخرى", "Same active ingredient, other companies",
-        "مثائل متطابقة", "Matching alternatives",
+        "بدائل متطابقة", "Matching alternatives",
         Color(0xFF0EA5E9), Color(0xFF38BDF8),
     ),
     ToolCard(
