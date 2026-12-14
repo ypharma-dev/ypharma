@@ -186,20 +186,83 @@ def type_query(text):
     time.sleep(6)
 
 
-def type_into(needles, text):
-    """Type into a screen's own search field, found by the text its empty state shows.
+INPUT_NODE = re.compile(r'<node[^>]*class="android\.widget\.EditText"[^>]*>')
 
-    The home field has a resource-id; the two tool screens name their field only through the
-    placeholder, which is in the screen's own language, so the caller passes both. A raw space has to
-    be percent-encoded: `input text` stops at it and types nothing after.
+
+def input_node(xml):
+    """The screen's own text field, as (x, y, focused, tag) taken from the UI tree.
+
+    Neither tool screen gives the field a testTag, and DdSearchField draws its placeholder as a
+    separate Text node, so matching the placeholder finds a label rather than the field. Compose
+    reports an editable BasicTextField to uiautomator as class EditText, which is a handle that does
+    not move when the language, the theme or the placeholder changes.
     """
-    xy = find(ui(), needles)
-    if not xy:
+    for m in INPUT_NODE.finditer(xml):
+        tag = m.group(0)
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+        if not b:
+            continue
+        x1, y1, x2, y2 = map(int, b.groups())
+        if x2 > x1 and y2 > y1:
+            return ((x1 + x2) // 2, (y1 + y2) // 2, 'focused="true"' in tag, tag)
+    return None
+
+
+def field_text(tag):
+    m = re.search(r'\btext="([^"]*)"', tag)
+    return m.group(1) if m else ""
+
+
+def keyboard_shown():
+    return "mInputShown=true" in adb("shell", "dumpsys", "input_method")
+
+
+def hide_keyboard():
+    """Dismiss the soft keyboard before a frame is taken, so the rows under the field are in it.
+
+    BACK is only sent while the IME reports itself shown: sent blind it would leave the screen and
+    the walk would photograph whatever is behind it.
+    """
+    if keyboard_shown():
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.5)
+
+
+def type_into(text, expect=None):
+    """Type into the search field that is on screen, and refuse to report success unless it landed.
+
+    The first version tapped the placeholder label and typed straight away. On the Arabic pass that
+    left an empty field, and the frame it saved showed a real screen with nothing typed, which reads
+    as an app with no results rather than as a harness step that never ran (14 Dec 2026).
+
+    Now: find the EditText node, tap it, wait until the tree says it has focus, type, read the field
+    back, and return False if it is still empty or does not hold the text that was asked for. A raw
+    space has to be percent-encoded: `input text` stops at it and types nothing after.
+    """
+    hit = input_node(ui())
+    if not hit:
         return False
-    adb("shell", "input", "tap", str(xy[0]), str(xy[1]))
-    time.sleep(1.5)
+    x, y, focused, tag = hit
+    if not focused:
+        adb("shell", "input", "tap", str(x), str(y))
+        for _ in range(12):
+            time.sleep(0.5)
+            again = input_node(ui())
+            if again and again[2]:
+                focused = True
+                break
+    if not focused:
+        return False
     adb("shell", "input", "text", text.replace(" ", "%s"))
-    time.sleep(6)
+    time.sleep(4)
+    after = input_node(ui())
+    got = field_text(after[3]) if after else ""
+    if not got:
+        return False
+    if expect and expect.lower() not in got.lower():
+        return False
+    hide_keyboard()
+    time.sleep(2)
     return True
 
 
@@ -331,8 +394,9 @@ def capture_states():
             shot("missing-" + label)
             continue
         time.sleep(5)
-        if not type_into(field, query):
-            WARN.append("states: no search field on screen for %s" % label)
+        if not type_into(query, expect=query):
+            WARN.append("states: the search field never took %r for %s (no field, no focus, or the "
+                        "text did not land)" % (query, label))
             shot("missing-" + label)
             continue
         shot(label)
