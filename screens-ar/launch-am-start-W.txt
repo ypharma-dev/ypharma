@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.ypharma.app/com.younes.ypharma.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.ypharma.app/com.younes.ypharma.MainActivity
+TotalTime: 988
+WaitTime: 999
+Complete
