@@ -3,6 +3,7 @@ package com.younes.ypharma
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 
 /**
@@ -27,21 +28,25 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 fun ComposeContentTestRule.waitForRenderedContent(
     name: String,
     timeoutMs: Long = 10_000,
-    headerBandPx: Float = 150f,
-    bottomBandPx: Float = 190f,
+    headerBandPx: Float = 110f,
+    bottomBandPx: Float = 110f,
 ) {
     val deadline = System.currentTimeMillis() + timeoutMs
     var lastBodyText = 0
     while (System.currentTimeMillis() < deadline) {
         waitForIdle()
-        val root = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text))
-            .fetchSemanticsNodes(atLeastOneRootRequired = false)
-        val rootBottom = root.maxOfOrNull { it.boundsInRoot.bottom } ?: 0f
-        val bodyText = root.count { node ->
+        // The screen's own bounds, not the lowest text node's: a screen whose only text is a centred
+        // empty-state message would otherwise measure its own message as the bottom edge and exclude
+        // it, which is how the first body-band version failed four screens that do have an empty
+        // state (blocked users, DM inbox, user profile, policy; run 49341558534).
+        val screen = onRoot().fetchSemanticsNode().boundsInRoot
+        val nodes = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text))
+            .fetchSemanticsNodes()
+        val bodyText = nodes.count { node ->
             val hasText = node.config.getOrNull(SemanticsProperties.Text)
                 ?.any { it.text.isNotBlank() } == true
             val centre = (node.boundsInRoot.top + node.boundsInRoot.bottom) / 2f
-            hasText && centre > headerBandPx && centre < rootBottom - bottomBandPx
+            hasText && centre > screen.top + headerBandPx && centre < screen.bottom - bottomBandPx
         }
         if (bodyText >= 1) return
         lastBodyText = bodyText
