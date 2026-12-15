@@ -8,13 +8,27 @@ for command in [('cmd', 'connectivity', 'airplane-mode', 'enable'),
     d.adb('shell', *command)
 time.sleep(2)
 assert d.adb('shell', 'settings', 'get', 'global', 'airplane_mode_on').strip() == '1'
-d.adb('shell', 'am', 'start', '-W', '-n', d.PKG + '/com.younes.ypharma.MainActivity')
-time.sleep(4)
-if d.find(d.ui(), ['Guest', 'guest', 'ضيف', 'زائر']):
-    assert d.tap(['Guest', 'guest', 'ضيف', 'زائر'], 'guest entry')
-    time.sleep(4)
-assert d.tap_edit_text(), 'Search input not found'
-d.adb('shell', 'input', 'text', 'panadol')
+launch = d.adb('shell', 'am', 'start', '-W', '-n', d.PKG + '/com.younes.ypharma.MainActivity')
+print(launch)
+time.sleep(9)
+d.check_alive('first launch after download')
+for _ in range(12):
+    xml = d.ui()
+    field = d.find(xml, ['resource-id="home-search-query"']) or d.find(xml, ['resource-id="home-search-field"'])
+    if field is not None:
+        d.adb('shell', 'input', 'tap', str(field[0]), str(field[1]))
+        time.sleep(2)
+        d.adb('shell', 'input', 'text', 'panadol')
+        time.sleep(2)
+        if 'panadol' in d.ui().lower():
+            break
+    guest = d.find(xml, ['Continue as Guest', 'تصفح كضيف'])
+    if guest is not None:
+        d.adb('shell', 'input', 'tap', str(guest[0]), str(guest[1]))
+    time.sleep(2)
+else:
+    d.shot('offline-search-input-failed')
+    raise AssertionError('Search input did not receive the query after app restart')
 for _ in range(10):
     time.sleep(2)
     xml = d.ui()

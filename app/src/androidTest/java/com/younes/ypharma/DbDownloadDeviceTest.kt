@@ -91,6 +91,11 @@ class DbDownloadDeviceTest {
             assertEquals("the second run downloaded ${r.part.key} again", null, r.download)
         }
 
+        // The UI proof restarts the app offline. Persist the same public guest setting as the
+        // sign-in screen's Continue as Guest button; there is no test user or signed-in identity.
+        assertTrue(ctx.getSharedPreferences("yp_guest", android.content.Context.MODE_PRIVATE)
+            .edit().putBoolean("guest", true).commit())
+
         // What the run did, in the log, so a failure can be read without the device.
         println("DB-DOWNLOAD-DEVICE ok: products=" + products + " bundleRows=" + bundleRows.size +
             " staticRows=" + staticRows.size + " steps=" + progress)
