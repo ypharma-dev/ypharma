@@ -15,7 +15,7 @@ on:
       - '.github/workflows/db-download-device.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: db-download-device-${{ github.ref }}
@@ -50,17 +50,7 @@ jobs:
           profile: pixel_5
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            echo "start" > download-test.log
-            adb devices >> download-test.log 2>&1
-            adb shell settings put global airplane_mode_on 0 >> download-test.log 2>&1 || true
-            adb shell cmd connectivity airplane-mode disable >> download-test.log 2>&1 || true
-            ./gradlew --no-daemon installDebug installDebugAndroidTest --stacktrace >> download-test.log 2>&1
-            echo "== run the test" >> download-test.log
-            adb shell am instrument -w -r -e class com.younes.ypharma.DbDownloadDeviceTest com.younes.ypharma.test/androidx.test.runner.AndroidJUnitRunner >> download-test.log 2>&1
-            rc=$?
-            tail -80 download-test.log
-            exit $rc
+          script: bash ci/db-download-device.sh
       - name: Say what happened
         if: always()
         run: |
@@ -82,4 +72,5 @@ jobs:
           path: |
             download-test.log
             app/build/outputs/androidTest-results/
+            db-download-frames/
           if-no-files-found: warn

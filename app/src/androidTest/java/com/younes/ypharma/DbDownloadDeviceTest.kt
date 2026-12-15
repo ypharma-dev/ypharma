@@ -8,6 +8,7 @@ import com.younes.ypharma.data.StaticCatalog
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -37,7 +38,7 @@ class DbDownloadDeviceTest {
             "a fresh install must not already have a database",
             DeviceDb.hasDatabase(ctx, DeviceDb.Part.Static),
         )
-        assertNotNull("OfflineBundle must answer null, not crash, with no file", OfflineBundle.search("panadol", null))
+        assertNull("OfflineBundle must answer null, not crash, with no file", OfflineBundle.search("panadol", null))
 
         val parts = listOf(DeviceDb.Part.Static, DeviceDb.Part.Changing)
         val progress = ArrayList<String>()
