@@ -51,26 +51,25 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            # Everything lands in one log, from the first line, so a failure before Gradle is readable
-            # too: the first attempt produced no log at all and the artifact step had nothing to keep.
-            {
-              echo "== devices"
-              adb devices
-              adb shell settings put global airplane_mode_on 0 || true
-              adb shell cmd connectivity airplane-mode disable || true
-              adb shell "ping -c 2 ypharma.kineticegypt.com" || echo "ping failed (may be ICMP blocked)"
-              echo "== build and install"
-              ./gradlew --no-daemon installDebug installDebugAndroidTest --stacktrace
-              echo "== run the download test"
-              adb shell am instrument -w -r \
-                -e class com.younes.ypharma.DbDownloadDeviceTest \
-                com.younes.ypharma.test/androidx.test.runner.AndroidJUnitRunner
-            } 2>&1 | tee download-test.log
+            echo "start" > download-test.log
+            adb devices >> download-test.log 2>&1
+            adb shell settings put global airplane_mode_on 0 >> download-test.log 2>&1 || true
+            adb shell cmd connectivity airplane-mode disable >> download-test.log 2>&1 || true
+            ./gradlew --no-daemon installDebug installDebugAndroidTest --stacktrace >> download-test.log 2>&1
+            echo "== run the test" >> download-test.log
+            adb shell am instrument -w -r -e class com.younes.ypharma.DbDownloadDeviceTest com.younes.ypharma.test/androidx.test.runner.AndroidJUnitRunner >> download-test.log 2>&1
+            rc=$?
+            tail -80 download-test.log
+            exit $rc
       - name: Say what happened
         if: always()
         run: |
           set +e
-          grep -E "DB-DOWNLOAD-DEVICE|Tests on |FAILED|AssertionError|junit.framework" download-test.log | head -40
+          if [ -f download-test.log ]; then
+            grep -E "DB-DOWNLOAD-DEVICE|Tests on |FAILED|AssertionError|junit.framework|error:|FAILURE" download-test.log \
+              | head -25 | while IFS= read -r line; do echo "::error title=download::$line"; done
+            tail -30 download-test.log
+          fi
           for f in $(find app/build/outputs/androidTest-results -name '*.xml' 2>/dev/null); do
             grep -o 'tests="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f" | head -2
             grep -o '<failure[^>]*message="[^"]*"' "$f" | head -3
