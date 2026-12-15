@@ -1,0 +1,78 @@
+# The one test that runs with the network on.
+#
+# Every other emulator job here turns the radio off, because the screens it photographs are the ones
+# an offline phone sees. That leaves the download itself, 20.4 MiB over HTTPS, an xz decode and a
+# file swap, untested on a device. This workflow installs the app on a fresh emulator with a working
+# connection and runs DbDownloadDeviceTest, which fetches the real files from the real host and then
+# searches the catalogue that arrived.
+name: db-download-device
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/db-download-device.flag'
+      - 'app/src/androidTest/java/com/younes/ypharma/DbDownloadDeviceTest.kt'
+      - '.github/workflows/db-download-device.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: db-download-device-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Configure the build
+        run: bash ci/write-local-properties.sh
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Allow the runner to reach the hardware accelerator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: Run the download test on a networked emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            set -o pipefail
+            adb shell settings put global airplane_mode_on 0
+            adb shell cmd connectivity airplane-mode disable || true
+            adb shell ping -c 2 ypharma.kineticegypt.com || true
+            ./gradlew --no-daemon connectedDebugAndroidTest \
+              -Pandroid.testInstrumentationRunnerArguments.class=com.younes.ypharma.DbDownloadDeviceTest \
+              2>&1 | tee download-test.log
+      - name: Say what happened
+        if: always()
+        run: |
+          set +e
+          grep -E "DB-DOWNLOAD-DEVICE|Tests on |FAILED|AssertionError|junit.framework" download-test.log | head -40
+          for f in $(find app/build/outputs/androidTest-results -name '*.xml' 2>/dev/null); do
+            grep -o 'tests="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "$f" | head -2
+            grep -o '<failure[^>]*message="[^"]*"' "$f" | head -3
+          done
+      - name: Keep the log and the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-download-device
+          path: |
+            download-test.log
+            app/build/outputs/androidTest-results/
+          if-no-files-found: warn
