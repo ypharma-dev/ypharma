@@ -51,13 +51,21 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            set -o pipefail
-            adb shell settings put global airplane_mode_on 0
-            adb shell cmd connectivity airplane-mode disable || true
-            adb shell ping -c 2 ypharma.kineticegypt.com || true
-            ./gradlew --no-daemon connectedDebugAndroidTest \
-              -Pandroid.testInstrumentationRunnerArguments.class=com.younes.ypharma.DbDownloadDeviceTest \
-              2>&1 | tee download-test.log
+            # Everything lands in one log, from the first line, so a failure before Gradle is readable
+            # too: the first attempt produced no log at all and the artifact step had nothing to keep.
+            {
+              echo "== devices"
+              adb devices
+              adb shell settings put global airplane_mode_on 0 || true
+              adb shell cmd connectivity airplane-mode disable || true
+              adb shell "ping -c 2 ypharma.kineticegypt.com" || echo "ping failed (may be ICMP blocked)"
+              echo "== build and install"
+              ./gradlew --no-daemon installDebug installDebugAndroidTest --stacktrace
+              echo "== run the download test"
+              adb shell am instrument -w -r \
+                -e class com.younes.ypharma.DbDownloadDeviceTest \
+                com.younes.ypharma.test/androidx.test.runner.AndroidJUnitRunner
+            } 2>&1 | tee download-test.log
       - name: Say what happened
         if: always()
         run: |
