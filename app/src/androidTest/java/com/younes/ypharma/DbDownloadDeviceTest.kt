@@ -72,8 +72,8 @@ class DbDownloadDeviceTest {
             bundleRows!!.isNotEmpty(),
         )
         assertTrue(
-            "the rows do not look like panadol: " + bundleRows.take(3).map { it.sEn ?: it.sAr },
-            bundleRows.any { (it.sEn ?: "").contains("panadol", true) || (it.sAr ?: "").contains("بانادول") },
+            "the rows do not look like panadol: " + bundleRows.take(3).map { it.tradeNameEn },
+            bundleRows.any { it.tradeNameEn.contains("panadol", true) || it.tradeNameAr.orEmpty().contains("بانادول") },
         )
 
         // The newer reader, on the same file.
