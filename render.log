@@ -1,0 +1,752 @@
+=== AuthFlowTest
+
+Welcome to Gradle 8.7!
+
+Here are the highlights of this release:
+ - Compiling and testing with Java 22
+ - Cacheable Groovy script compilation
+ - New methods in lazy collection properties
+
+For more details see https://docs.gradle.org/8.7/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:processDebugGoogleServices
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:processDebugResources
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/ypharma/ypharma/app/src/main/java/com/younes/ypharma/data/BiometricVault.kt:44:14 'fun setUserAuthenticationValidityDurationSeconds(p0: Int): KeyGenParameterSpec.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/ypharma/ypharma/app/src/main/java/com/younes/ypharma/reminders/ui/BatteryOptimizationGuideScreen.kt:48:55 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/ypharma/ypharma/app/src/main/java/com/younes/ypharma/ui/screens2/DoseScreen.kt:1436:25 Condition is always 'true'.
+w: file:///home/runner/work/ypharma/ypharma/app/src/main/java/com/younes/ypharma/ui/screens2/SettingsScreen.kt:166:55 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin
+w: file:///home/runner/work/ypharma/ypharma/app/src/test/java/com/younes/ypharma/RealLeafletShotTest.kt:66:16 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.lang.ClassLoader?'.
+
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.AuthFlowTest > registerMismatchShowsMessage STARTED
+
+com.younes.ypharma.AuthFlowTest > biometricButtonDoesNotLogIn STARTED
+
+com.younes.ypharma.AuthFlowTest > verifiedComesFromServerMetadata STARTED
+
+com.younes.ypharma.AuthFlowTest > loginFlows STARTED
+
+com.younes.ypharma.AuthFlowTest > registerFlows STARTED
+
+com.younes.ypharma.AuthFlowTest > validationNeverReachesServer STARTED
+
+com.younes.ypharma.AuthFlowTest > errorMappingIsSplit STARTED
+
+com.younes.ypharma.AuthFlowTest > emptySignInIsRejectedAndNotLoggedIn STARTED
+
+com.younes.ypharma.AuthFlowTest > recover STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331492145.json
+
+BUILD SUCCESSFUL in 2m 43s
+31 actionable tasks: 31 executed
+  rendered
+=== VerificationFourStateShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.VerificationFourStateShotTest > noneGlassDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneGlassDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingGlassDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingGlassDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedGlassLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedGlassLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedGlassDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedGlassDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedGlassLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedGlassLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > verifiedDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedGlassDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedGlassDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneDarkEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneGlassLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > noneGlassLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingGlassLightAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > pendingGlassLightEn STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedDarkAr STARTED
+
+com.younes.ypharma.VerificationFourStateShotTest > rejectedDarkEn STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331652493.json
+
+BUILD SUCCESSFUL in 12s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== VerificationScreenShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.VerificationScreenShotTest > rejectedDark STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > verifiedDark STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > verifiedLight STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > pendingLight STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > noneLight STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > rejectedLight STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > pendingDark STARTED
+
+com.younes.ypharma.VerificationScreenShotTest > noneDark STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331665308.json
+
+BUILD SUCCESSFUL in 9s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== SevenScreensScreenShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.SevenScreensScreenShotTest > updatesDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > alternativesLightAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > notificationsLightAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > doseGlassDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > interactionsDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > doseDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > lasaLightAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > savedDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > interactionsGlassDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > savedLightAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > notificationsDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > doseLightAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > lasaEmptyDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > notificationsGlassDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > updatesLightAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > alternativesDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > lasaDarkAr STARTED
+
+com.younes.ypharma.SevenScreensScreenShotTest > interactionsLightAr STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331674538.json
+
+BUILD SUCCESSFUL in 11s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== ScreensScreenShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.ScreensScreenShotTest > passwordChangeAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > blockedUsersAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > resetPasswordAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > updatesAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > splashAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > registerAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > notificationsAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > doseAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > homeAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > homeEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > lasaAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > profileAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > profileEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > communityAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > communityEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > verificationAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > editAccountAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > editAccountEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > dmThreadAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > alternativesAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > dmInboxAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > supportAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > settingsAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > settingsEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > otpAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > loginAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > loginEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > policyAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > interactionsAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > searchAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > searchEn STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > userProfileAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > postCreateAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > forgotEmailAr STARTED
+
+com.younes.ypharma.ScreensScreenShotTest > storageAr STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331686169.json
+
+BUILD SUCCESSFUL in 14s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== RemindersDesignShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.RemindersDesignShotTest > addEditLight STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > todayDark STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > batteryLight STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > adherenceDark STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > adherenceLight STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > settingsLight STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > settingsDark STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > addEditDark STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > plansLight STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > todayLight STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > batteryDark STARTED
+
+com.younes.ypharma.RemindersDesignShotTest > plansDark STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331700533.json
+
+BUILD SUCCESSFUL in 9s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== ToolsHubShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.ToolsHubShotTest > dark STARTED
+
+com.younes.ypharma.ToolsHubShotTest > light STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331709933.json
+
+BUILD SUCCESSFUL in 7s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== ToolsHubFourThemeShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > glassLightArabic STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > lightEnglish STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > glassDarkArabic STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > darkEnglish STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > glassLightEnglish STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > lightArabic STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > zeroCountsDarkEnglish STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > glassDarkEnglish STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > darkArabic STARTED
+
+com.younes.ypharma.ToolsHubFourThemeShotTest > zeroCountsLightArabic STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331717901.json
+
+BUILD SUCCESSFUL in 8s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+=== DbUpdateShotTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin SKIPPED
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+com.younes.ypharma.DbUpdateShotTest > barReadyArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barFailedArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barOffersOnMobileDataEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barDownloadingDarkEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardInstalledEnglishLight STARTED
+
+com.younes.ypharma.DbUpdateShotTest > statusBarOnNavyHeaderEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardRowMidDownloadArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barNoSpaceArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardInstalledArabicDark STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardRowStoppedArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barOffersOnMobileDataArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barIdleDrawsNothingArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardEmptyArabicLight STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardRowMidDownloadEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > statusBarOnNavyHeaderArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardEmptyEnglishLight STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardRowStoppedEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barDownloadingArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > settingsShowsThreeVersionsEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > searchWithoutDatabaseArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > statusBarWithoutHeaderArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barOfferDarkArabic STARTED
+
+com.younes.ypharma.DbUpdateShotTest > searchWithoutDatabaseEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barDownloadingEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > barFailedEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardInstalledArabicLight STARTED
+
+com.younes.ypharma.DbUpdateShotTest > cardOfferArabicLight STARTED
+
+com.younes.ypharma.DbUpdateShotTest > statusBarOnLightHeaderDarkThemeEnglish STARTED
+
+com.younes.ypharma.DbUpdateShotTest > settingsShowsThreeVersionsArabic STARTED
+
+> Task :app:finalizeTestRoborazziDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/render-1797331726820.json
+
+BUILD SUCCESSFUL in 10s
+31 actionable tasks: 2 executed, 29 up-to-date
+  rendered
+classes that failed:
